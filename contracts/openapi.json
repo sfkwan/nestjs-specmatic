@@ -24,7 +24,7 @@
     },
     "/users": {
       "post": {
-        "operationId": "createUser",
+        "operationId": "UsersController_create",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -79,7 +79,7 @@
     },
     "/users/{id}": {
       "get": {
-        "operationId": "getUserById",
+        "operationId": "UsersController_findOne",
         "parameters": [
           {
             "name": "id",
@@ -87,6 +87,7 @@
             "in": "path",
             "description": "The ID of the user",
             "schema": {
+              "minimum": 1,
               "example": 1,
               "type": "number"
             }
@@ -116,7 +117,10 @@
             "name": "id",
             "required": true,
             "in": "path",
+            "description": "The ID of the user",
             "schema": {
+              "minimum": 1,
+              "example": 1,
               "type": "number"
             }
           }
@@ -143,6 +147,7 @@
             }
           }
         },
+        "summary": "Update a user by ID",
         "tags": [
           "Users"
         ]
@@ -154,8 +159,9 @@
             "name": "id",
             "required": true,
             "in": "path",
-            "description": "The ID of the user to delete",
+            "description": "The ID of the user",
             "schema": {
+              "minimum": 1,
               "example": 1,
               "type": "number"
             }
@@ -173,6 +179,7 @@
             }
           }
         },
+        "summary": "Delete a user by ID",
         "tags": [
           "Users"
         ]
@@ -261,7 +268,7 @@
           },
           "phone": {
             "type": "string",
-            "description": "Optional phone number",
+            "description": "Optional phone number in the format 12345678",
             "example": "91234567"
           }
         }

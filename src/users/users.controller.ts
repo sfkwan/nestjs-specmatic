@@ -11,6 +11,7 @@ import {
 import { UsersService } from './users.service.js';
 import { CreateUserDto } from './dto/create-user.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
+import { UserIdDto } from './dto/user-id.dto.js';
 import {
   ApiOkResponse,
   ApiOperation,
@@ -44,39 +45,34 @@ export class UsersController {
     return this.usersService.findAll();
   }
 
+  /**
+   * Get a user by ID
+   */
   @Get(':id')
-  @ApiOperation({ summary: 'Get a user by ID', operationId: 'getUserById' })
-  @ApiParam({
-    name: 'id',
-    description: 'The ID of the user',
-    type: Number,
-    example: 1,
-  })
   @ApiOkResponse({
     description: 'The user has been successfully retrieved',
     type: UserResponseDto,
   })
-  findOne(@Param('id', ParseIntPipe) id: number): UserResponseDto {
-    return this.usersService.findOne(id);
+  findOne(@Param() params: UserIdDto): UserResponseDto {
+    return this.usersService.findOne(params.id);
   }
 
+  /**
+   * Update a user by ID
+   */
   @Patch(':id')
   update(
-    @Param('id', ParseIntPipe) id: number,
+    @Param() params: UserIdDto,
     @Body() updateUserDto: UpdateUserDto,
   ): UserResponseDto {
-    return this.usersService.update(id, updateUserDto);
+    return this.usersService.update(params.id, updateUserDto);
   }
 
+  /**
+   * Delete a user by ID
+   */
   @Delete(':id')
-  @ApiParam({
-    name: 'id',
-    description: 'The ID of the user to delete',
-    required: true,
-    type: Number,
-    example: 1,
-  })
-  remove(@Param('id', ParseIntPipe) id: number): UserResponseDto {
-    return this.usersService.remove(id);
+  remove(@Param() params: UserIdDto): UserResponseDto {
+    return this.usersService.remove(params.id);
   }
 }
