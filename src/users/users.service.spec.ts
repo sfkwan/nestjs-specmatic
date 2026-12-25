@@ -16,18 +16,23 @@ describe('UsersService', () => {
     expect(service).toBeDefined();
   });
 
-  it('should include age only when provided', () => {
-    const withAge = service.create({
-      name: 'John Doe',
-      email: 'john@example.com',
-      age: 30,
-    });
-    expect(withAge).toHaveProperty('age', 30);
-
-    const withoutAge = service.create({
-      name: 'John Doe',
-      email: 'john@example.com',
-    });
-    expect(withoutAge).not.toHaveProperty('age');
+  it('should return three example users', () => {
+    expect(service.findAll()).toEqual([
+      {
+        id: 1,
+        name: 'John Doe',
+        email: 'john@example.com',
+      },
+      {
+        id: 2,
+        name: 'Jane Smith',
+        email: 'jane@example.com',
+      },
+      {
+        id: 3,
+        name: 'Alex Johnson',
+        email: 'alex@example.com',
+      },
+    ]);
   });
 });

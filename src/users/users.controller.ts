@@ -24,13 +24,23 @@ import { UserResponseDto } from './dto/user-response.dto.js';
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
+  /**
+   * Create a new user
+   */
   @Post()
-  create(@Body() createUserDto: CreateUserDto) {
+  @ApiOkResponse({
+    description: 'The user has been successfully created',
+    type: UserResponseDto,
+  })
+  create(@Body() createUserDto: CreateUserDto): UserResponseDto {
     return this.usersService.create(createUserDto);
   }
 
+  /**
+   * Get all users
+   */
   @Get()
-  findAll() {
+  findAll(): UserResponseDto[] {
     return this.usersService.findAll();
   }
 
@@ -54,12 +64,19 @@ export class UsersController {
   update(
     @Param('id', ParseIntPipe) id: number,
     @Body() updateUserDto: UpdateUserDto,
-  ) {
+  ): UserResponseDto {
     return this.usersService.update(id, updateUserDto);
   }
 
   @Delete(':id')
-  remove(@Param('id', ParseIntPipe) id: number) {
+  @ApiParam({
+    name: 'id',
+    description: 'The ID of the user to delete',
+    required: true,
+    type: Number,
+    example: 1,
+  })
+  remove(@Param('id', ParseIntPipe) id: number): UserResponseDto {
     return this.usersService.remove(id);
   }
 }

@@ -1,24 +1,33 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import {
+  IsEmail,
+  IsString,
+  IsOptional,
+  MinLength,
+  MaxLength,
+} from 'class-validator';
 
 export class CreateUserDto {
-  @ApiProperty({
-    description: 'The name of the user',
-    example: 'John Doe',
-    type: String,
-  })
+  /**
+   * User's full name
+   * @example John Doe
+   */
+  @IsString()
+  @MinLength(2)
+  @MaxLength(100)
   name!: string;
 
-  @ApiProperty({
-    description: 'The email address of the user',
-    example: 'john@example.com',
-    type: String,
-  })
+  /**
+   * User's email address
+   * @example john@example.com
+   */
+  @IsEmail()
   email!: string;
 
-  @ApiPropertyOptional({
-    description: 'The age of the user',
-    example: 30,
-    type: Number,
-  })
-  age?: number;
+  /**
+   * Optional phone number in the format 12345678
+   * @example 91234567
+   */
+  @IsOptional()
+  @IsString()
+  phone?: string;
 }
