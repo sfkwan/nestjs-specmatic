@@ -6,7 +6,12 @@ import { UserResponseDto } from './dto/user-response.dto.js';
 @Injectable()
 export class UsersService {
   create(createUserDto: CreateUserDto) {
-    return 'This action adds a new user';
+    return {
+      id: Date.now(),
+      name: createUserDto.name,
+      email: createUserDto.email,
+      ...(createUserDto.age !== undefined && { age: createUserDto.age }),
+    };
   }
 
   findAll() {

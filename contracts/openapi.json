@@ -149,7 +149,27 @@
     "schemas": {
       "CreateUserDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The name of the user",
+            "example": "John Doe"
+          },
+          "email": {
+            "type": "string",
+            "description": "The email address of the user",
+            "example": "john@example.com"
+          },
+          "age": {
+            "type": "number",
+            "description": "The age of the user",
+            "example": 30
+          }
+        },
+        "required": [
+          "name",
+          "email"
+        ]
       },
       "UserResponseDto": {
         "type": "object",
@@ -168,6 +188,11 @@
             "type": "string",
             "description": "The email address of the user",
             "example": "john@example.com"
+          },
+          "age": {
+            "type": "number",
+            "description": "The age of the user",
+            "example": 30
           }
         },
         "required": [
