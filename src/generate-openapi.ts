@@ -16,6 +16,7 @@ async function generateOpenApi() {
       .setTitle('User API')
       .setDescription('User management REST API')
       .setVersion('1.0.0')
+      .setOpenAPIVersion('3.1.0')
       .build();
 
     const document = SwaggerModule.createDocument(app, config);

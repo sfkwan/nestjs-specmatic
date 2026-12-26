@@ -1,5 +1,5 @@
 {
-  "openapi": "3.0.0",
+  "openapi": "3.1.0",
   "paths": {
     "/": {
       "get": {
@@ -224,8 +224,7 @@
         },
         "required": [
           "name",
-          "email",
-          "age"
+          "email"
         ]
       },
       "UserResponseDto": {

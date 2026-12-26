@@ -37,5 +37,5 @@ export class CreateUserDto {
    */
   @IsOptional()
   @IsString()
-  age: string;
+  age?: string;
 }
