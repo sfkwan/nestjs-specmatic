@@ -30,7 +30,9 @@ build_nestjs:
 generate-swagger:
   stage: validate
   image: ghcr.io/pnpm/pnpm:12.6.0
-
+  before_script:
+    - pnpm config set store-dir .pnpm-store
+    - pnpm runtime set node 24 -g
   script:
     - pnpm install --frozen-lockfile
     - pnpm run swagger:generate
