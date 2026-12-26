@@ -33,6 +33,7 @@ generate-swagger:
   before_script:
     - pnpm config set store-dir .pnpm-store
     - pnpm runtime set node 24 -g
+    - apt-get update && apt-get install -y --no-install-recommends git ca-certificates
   script:
     - pnpm install --frozen-lockfile
     - pnpm run swagger:generate
