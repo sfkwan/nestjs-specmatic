@@ -86,6 +86,8 @@ contract_backward_compatibility:
     - job: generate_openapi
       artifacts: true
   rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /(^|,)allow-breaking-change(,|$)/
+      allow_failure: true
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
   variables:
     GIT_DEPTH: 0
