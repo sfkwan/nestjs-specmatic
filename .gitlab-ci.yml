@@ -58,24 +58,24 @@ unit_test:
     - pnpm install --frozen-lockfile
     - pnpm test
 
-# generate_openapi:
-#   extends: .pnpm_node_24
-#   stage: verify
-#   needs:
-#     - install_deps
-#     - job: build
-#       artifacts: true
-#   script:
-#     - pnpm install --frozen-lockfile
-#     - pnpm run openapi:generate
-#     # Verify OpenAPI is tracked
-#     - git ls-files --error-unmatch "$OPENAPI_PATH"
-#     # Verify generated contract matches Git
-#     - git diff --exit-code -- "$OPENAPI_PATH"
-#   artifacts:
-#     paths:
-#       - $OPENAPI_PATH
-#     expire_in: 1 hour
+generate_openapi:
+  extends: .pnpm_node_24
+  stage: verify
+  needs:
+    - install_deps
+    - job: build
+      artifacts: true
+  script:
+    - pnpm install --frozen-lockfile
+    - pnpm run openapi:generate
+    # Verify OpenAPI is tracked
+    - git ls-files --error-unmatch "$OPENAPI_PATH"
+    # Verify generated contract matches Git
+    - git diff --exit-code -- "$OPENAPI_PATH"
+  artifacts:
+    paths:
+      - $OPENAPI_PATH
+    expire_in: 1 hour
 
 # contract_backward_compatibility:
 #   stage: contract
