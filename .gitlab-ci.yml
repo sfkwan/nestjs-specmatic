@@ -1,27 +1,52 @@
-image: node:22-alpine
+image: node:24-bookworm-slim
+
+variables:
+  PNPM_STORE_DIR: '.pnpm-store'
+  # Ensures pnpm uses the local store inside the workspace so GitLab CI can cache it
+  npm_config_store_dir: '${CI_PROJECT_DIR}/.pnpm-store'
 
 stages:
-  - install
-  - test
+  - verify
   - build
 
-# Cache node_modules using package-lock.json as the key so jobs don't re-download packages
-cache:
-  key:
-    files:
-      - package-lock.json
-  paths:
-    - node_modules/
-  policy: pull
-
-install_dependencies:
-  stage: install
-  script:
-    - npm ci
+default:
+  before_script:
+    # Install pnpm directly via npm (recommended over Corepack for speed and compatibility)
+    - npm install -g pnpm@latest-10
+    - pnpm install --frozen-lockfile --prefer-offline
   cache:
     key:
       files:
-        - package-lock.json
+        - pnpm-lock.yaml
+      prefix: 'pnpm-node24'
     paths:
-      - node_modules/
+      - .pnpm-store/
+    policy: pull
+
+# 1. Lint & Unit Test Job (Updates the cache when pnpm-lock.yaml changes)
+lint_and_test:
+  stage: verify
+  cache:
+    key:
+      files:
+        - pnpm-lock.yaml
+      prefix: 'pnpm-node24'
+    paths:
+      - .pnpm-store/
     policy: pull-push
+  script:
+    - pnpm run lint
+    - pnpm run test
+
+# 2. NestJS Build Job
+build_app:
+  stage: build
+  needs:
+    - lint_and_test
+  script:
+    - pnpm run build
+  artifacts:
+    name: 'nestjs-dist-${CI_COMMIT_SHORT_SHA}'
+    paths:
+      - dist/
+    expire_in: 1 week
