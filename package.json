@@ -9,7 +9,7 @@
   "type": "module",
   "scripts": {
     "build": "nest build",
-    "swagger:generate": "pnpm build && node dist/generate-openapi.js",
+    "openapi:generate": "pnpm build && node dist/generate-openapi.js",
     "deploy": "nest deploy",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "start": "nest start",
