@@ -1,0 +1,27 @@
+image: node:22-alpine
+
+stages:
+  - install
+  - test
+  - build
+
+# Cache node_modules using package-lock.json as the key so jobs don't re-download packages
+cache:
+  key:
+    files:
+      - package-lock.json
+  paths:
+    - node_modules/
+  policy: pull
+
+install_dependencies:
+  stage: install
+  script:
+    - npm ci
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - node_modules/
+    policy: pull-push
