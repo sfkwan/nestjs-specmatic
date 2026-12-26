@@ -21,3 +21,25 @@ build_nestjs:
   artifacts:
     paths:
       - dist/
+
+# ==================================================
+# 1. Generate Swagger
+# ==================================================
+
+generate-swagger:
+  stage: validate
+
+  script:
+    - pnpm install --frozen-lockfile
+    - pnpm run swagger:generate
+
+    # Verify OpenAPI is tracked
+    - git ls-files --error-unmatch contracts/openapi.json
+
+    # Verify generated contract matches Git
+    - git diff --exit-code -- contracts/openapi.json
+
+  artifacts:
+    paths:
+      - contracts/openapi.json
+    expire_in: 7 days
