@@ -29,6 +29,7 @@ build_nestjs:
 
 generate-swagger:
   stage: validate
+  image: ghcr.io/pnpm/pnpm:12.6.0
 
   script:
     - pnpm install --frozen-lockfile
