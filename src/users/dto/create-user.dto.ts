@@ -30,4 +30,12 @@ export class CreateUserDto {
   @IsOptional()
   @IsString()
   phone?: string;
+
+  /**
+   * User's age
+   * @example 30
+   */
+  @IsOptional()
+  @IsString()
+  age: string;
 }

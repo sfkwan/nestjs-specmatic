@@ -95,6 +95,7 @@ contract_backward_compatibility:
   before_script:
     - git fetch --no-tags origin "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
   script:
+    - printenv | sort
     - |
       specmatic backward-compatibility-check \
         --repo-dir="$CI_PROJECT_DIR" \
