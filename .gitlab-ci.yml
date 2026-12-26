@@ -11,6 +11,7 @@ build_nestjs:
     - pnpm install --frozen-lockfile
     - pnpm run test
     - pnpm run build
+    - printenv | sort
   cache:
     key:
       files:
