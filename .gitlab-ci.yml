@@ -77,31 +77,31 @@ generate_openapi:
       - $OPENAPI_PATH
     expire_in: 1 hour
 
-# contract_backward_compatibility:
-#   stage: contract
-#   image:
-#     name: specmatic/specmatic:latest
-#     entrypoint: ['']
-#   needs:
-#     - job: generate_openapi
-#       artifacts: true
-#   rules:
-#     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-#   variables:
-#     GIT_DEPTH: 0
-#     GIT_CONFIG_COUNT: '1'
-#     GIT_CONFIG_KEY_0: 'safe.directory'
-#     GIT_CONFIG_VALUE_0: '*'
-#   before_script:
-#     - git fetch --no-tags origin "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
-#   script:
-#     - |
-#       specmatic backward-compatibility-check \
-#         --repo-dir="$CI_PROJECT_DIR" \
-#         --base-branch="origin/${CI_MERGE_REQUEST_TARGET_BRANCH_NAME}" \
-#         --target-path="$OPENAPI_PATH"
-#   artifacts:
-#     when: always
-#     paths:
-#       - build/reports/specmatic/backward_compatibility/html/
-#     expire_in: 7 days
+contract_backward_compatibility:
+  stage: contract
+  image:
+    name: specmatic/specmatic:2.58.2
+    entrypoint: ['']
+  needs:
+    - job: generate_openapi
+      artifacts: true
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  variables:
+    GIT_DEPTH: 0
+    GIT_CONFIG_COUNT: '1'
+    GIT_CONFIG_KEY_0: 'safe.directory'
+    GIT_CONFIG_VALUE_0: '*'
+  before_script:
+    - git fetch --no-tags origin "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+  script:
+    - |
+      specmatic backward-compatibility-check \
+        --repo-dir="$CI_PROJECT_DIR" \
+        --base-branch="origin/${CI_MERGE_REQUEST_TARGET_BRANCH_NAME}" \
+        --target-path="$OPENAPI_PATH"
+  artifacts:
+    when: always
+    paths:
+      - build/reports/specmatic/backward_compatibility/html/
+    expire_in: 7 days
