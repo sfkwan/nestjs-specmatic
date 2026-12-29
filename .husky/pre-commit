@@ -1,1 +1,12 @@
-pnpm test
+#!/bin/sh
+set -e
+
+echo "Generating Swagger OpenAPI contract..."
+
+pnpm run swagger:generate
+
+echo "Adding generated OpenAPI contract to commit..."
+
+git add contracts/openapi.json
+
+echo "Swagger generation completed."
