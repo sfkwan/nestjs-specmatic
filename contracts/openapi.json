@@ -215,11 +215,6 @@
             "type": "string",
             "description": "Optional phone number in the format 12345678",
             "example": "91234567"
-          },
-          "age": {
-            "type": "string",
-            "description": "User's age",
-            "example": "30"
           }
         },
         "required": [
