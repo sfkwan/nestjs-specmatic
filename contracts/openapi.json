@@ -224,8 +224,7 @@
         },
         "required": [
           "name",
-          "email",
-          "age"
+          "email"
         ]
       },
       "UserResponseDto": {
