@@ -57,7 +57,17 @@ unit_test:
     - install_deps
   script:
     - pnpm install --frozen-lockfile
-    - pnpm test
+    - pnpm test:ci
+  coverage: '/All files[^|]*\|[^|]*\s+([\d\.]+)/'
+  artifacts:
+    when: always
+    paths:
+      - build/reports/
+    reports:
+      junit: build/reports/junit.xml
+      coverage_report:
+        coverage_format: cobertura
+        path: build/reports/coverage/cobertura-coverage.xml
 
 generate_openapi:
   extends: .pnpm_node_24
