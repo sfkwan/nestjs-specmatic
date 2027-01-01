@@ -64,7 +64,7 @@ unit_test:
     paths:
       - build/reports/
     reports:
-      junit: build/reports/junit.xml
+      junit: build/reports/unit-tests/junit.xml
       coverage_report:
         coverage_format: cobertura
         path: build/reports/coverage/cobertura-coverage.xml
