@@ -68,6 +68,7 @@ unit_test:
       coverage_report:
         coverage_format: cobertura
         path: build/reports/coverage/cobertura-coverage.xml
+    expire_in: 1 hour
 
 generate_openapi:
   extends: .pnpm_node_24
