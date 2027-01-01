@@ -4,7 +4,6 @@ import {
   IsOptional,
   MinLength,
   MaxLength,
-  IsNumber,
 } from 'class-validator';
 
 export class CreateUserDto {
@@ -31,12 +30,4 @@ export class CreateUserDto {
   @IsOptional()
   @IsString()
   phone?: string;
-
-  /**
-   * User's age
-   * @example 30
-   */
-  @IsOptional()
-  @IsNumber()
-  age?: number;
 }
