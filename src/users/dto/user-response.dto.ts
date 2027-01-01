@@ -15,7 +15,7 @@ export class UserResponseDto {
    * Email address
    * @example john@example.com
    */
-  email?: string;
+  email!: string;
 
   /**
    * Optional phone number

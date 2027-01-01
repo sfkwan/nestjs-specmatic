@@ -247,7 +247,8 @@
         },
         "required": [
           "id",
-          "name"
+          "name",
+          "email"
         ]
       },
       "UpdateUserDto": {
