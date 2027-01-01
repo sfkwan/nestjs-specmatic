@@ -6,8 +6,8 @@ workflow:
 stages:
   - setup
   - build
-  - verify
-  - contract
+  - test
+  - backward-compatibility
   - deploy
 
 variables:
@@ -52,7 +52,7 @@ build:
 
 unit_test:
   extends: .pnpm_node_24
-  stage: verify
+  stage: test
   needs:
     - install_deps
   script:
@@ -61,7 +61,7 @@ unit_test:
 
 generate_openapi:
   extends: .pnpm_node_24
-  stage: verify
+  stage: test
   needs:
     - install_deps
     - job: build
@@ -79,7 +79,7 @@ generate_openapi:
     expire_in: 1 hour
 
 contract_backward_compatibility:
-  stage: contract
+  stage: backward-compatibility
   image:
     name: specmatic/specmatic:2.58.2
     entrypoint: ['']
